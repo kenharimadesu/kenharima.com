@@ -612,9 +612,8 @@ html.dark-mode-on #modal-content .kh-modal-action--primary:hover{background:#007
 #development .kh-program-heading p{font-size:12px;line-height:1.5;color:var(--kh-theme-secondary);font-weight:500}
 #development .kh-program-pair{grid-column:span 6;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:230px 1fr;align-items:stretch;gap:25px;min-height:0;padding:28px clamp(24px,3vw,32px) 30px;cursor:pointer;transition:background-color 320ms var(--kh-ease),box-shadow 320ms var(--kh-ease);text-align:left}
 #development .kh-program-pair .pd-program-media{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;position:relative}
-#development .kh-program-pair .pd-certificate-frame{display:flex;align-items:center;justify-content:center;width:max-content;max-width:100%;height:auto;max-height:100%;padding:4px;border-radius:9px;background:#fff;box-shadow:0 12px 28px rgba(0,0,0,.10),0 1px 4px rgba(0,0,0,.05);overflow:hidden}
-#development .kh-program-pair .pd-certificate-frame img{width:auto;height:auto;max-width:100%;max-height:180px;object-fit:contain;border-radius:5px;display:block}
-#development .kh-program-pair .kh-axel-frame img{max-height:222px}
+#development .kh-program-pair .pd-certificate-frame{display:flex;align-items:center;justify-content:center;width:167px;max-width:100%;height:230px;max-height:100%;padding:4px;border-radius:9px;background:#fff;box-shadow:0 12px 28px rgba(0,0,0,.10),0 1px 4px rgba(0,0,0,.05);overflow:hidden}
+#development .kh-program-pair .pd-certificate-frame img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;border-radius:5px;display:block}
 #development .kh-program-pair .pd-program-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0;width:100%}
 #development .kh-program-pair .kh-program-status{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:12px;line-height:18px;font-weight:600;letter-spacing:.005em;color:var(--kh-theme-secondary);margin:0 0 12px;min-height:18px}
 #development .kh-program-status svg{flex:none;color:var(--kh-theme-blue)}
@@ -629,8 +628,8 @@ html.dark-mode-on #modal-content .kh-modal-action--primary:hover{background:#007
 #development .kh-axel-card{visibility:visible}
 #development .kh-program-pair:focus-visible{outline:2px solid var(--kh-focus);outline-offset:4px}
 @media(hover:hover) and (pointer:fine){#development .kh-program-pair:hover{background:#efeff1}html.dark-mode-on #development .kh-program-pair:hover{background:#242426!important}#development .kh-program-pair:hover .pd-program-arrow{transform:translateX(3px)}}
-@media(max-width:767px){#development .kh-program-heading{margin-top:12px;display:block}#development .kh-program-heading p{margin-top:5px}#development .kh-program-pair{grid-column:1/-1;grid-template-rows:216px auto;gap:20px;padding:24px 26px 27px}#development .kh-program-pair .pd-certificate-frame img{max-height:166px}#development .kh-program-pair .kh-axel-frame img{max-height:208px}#development .kh-program-pair .pd-program-title{font-size:clamp(23px,6.3vw,28px)}#development .kh-program-pair .pd-program-lab{margin-bottom:20px}}
-@media(max-width:380px){#development .kh-program-pair{padding:22px;grid-template-rows:200px auto}#development .kh-program-pair .pd-certificate-frame img{max-height:154px}#development .kh-program-pair .kh-axel-frame img{max-height:192px}}
+@media(max-width:767px){#development .kh-program-heading{margin-top:12px;display:block}#development .kh-program-heading p{margin-top:5px}#development .kh-program-pair{grid-column:1/-1;grid-template-rows:216px auto;gap:20px;padding:24px 26px 27px}#development .kh-program-pair .pd-certificate-frame{width:157px;height:216px}#development .kh-program-pair .pd-program-title{font-size:clamp(23px,6.3vw,28px)}#development .kh-program-pair .pd-program-lab{margin-bottom:20px}}
+@media(max-width:380px){#development .kh-program-pair{padding:22px;grid-template-rows:200px auto}#development .kh-program-pair .pd-certificate-frame{width:146px;height:200px}}
 /* Isolated native dialog: no dependency on the existing site.js modal registry. */
 #kh-axel-dialog{position:fixed;inset:0;margin:auto;width:min(680px,calc(100% - 32px));max-width:none;max-height:85vh;max-height:85dvh;padding:0;overflow:hidden;border:1px solid var(--kh-theme-border);border-radius:24px;color:var(--kh-theme-text);background:var(--kh-theme-surface-raised);box-shadow:0 30px 100px rgba(0,0,0,.25);font-family:inherit;overscroll-behavior:contain}
 #kh-axel-dialog:not([open]){display:none}

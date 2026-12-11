@@ -641,7 +641,10 @@ html.kh-axel-open,html.kh-axel-open body{overflow:hidden!important}
 #kh-axel-dialog h2{font-size:clamp(23px,4vw,30px);line-height:1.2;font-weight:650;letter-spacing:-.035em}
 #kh-axel-dialog .kh-axel-close{position:absolute;right:19px;top:20px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--kh-theme-surface);color:var(--kh-theme-secondary);font-size:26px;line-height:1;cursor:pointer}
 #kh-axel-dialog .kh-axel-close:hover{color:var(--kh-theme-text)}
-#kh-axel-dialog .kh-axel-close:focus-visible{outline:2px solid var(--kh-focus);outline-offset:3px}
+/* AXEL: suppress automatic focus outlines for pointer/touch input only. */
+#kh-axel-dialog:focus{outline:none!important}
+#kh-axel-dialog .kh-axel-close:focus:not(:focus-visible),#kh-axel-dialog[data-kh-pointer-focus] .kh-axel-close:focus{outline:none!important;outline-offset:0!important}
+#kh-axel-dialog:not([data-kh-pointer-focus]) .kh-axel-close:focus-visible{outline:2px solid var(--kh-focus)!important;outline-offset:3px!important}
 #kh-axel-dialog .kh-axel-scroll{overflow:auto;min-height:0;padding:26px 30px 34px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #kh-axel-dialog .kh-axel-figure{display:flex;flex-direction:column;align-items:center;gap:13px;margin:0 0 29px;padding:22px;border-radius:18px;background:var(--kh-theme-surface)}
 #kh-axel-dialog .kh-axel-figure img{width:min(100%,280px);height:auto;border-radius:5px;box-shadow:0 10px 26px rgba(0,0,0,.13)}
@@ -759,22 +762,26 @@ html.kh-axel-open,html.kh-axel-open body{overflow:hidden!important}
   const close=document.getElementById('kh-axel-close');
   const root=document.documentElement;
   if(!trigger||!dialog||!close)return;
-  const open=()=>{
+  const setPointerFocus=pointer=>dialog.toggleAttribute('data-kh-pointer-focus',pointer);
+  const open=(pointer=false)=>{
     if(dialog.open)return;
+    setPointerFocus(pointer);
     dialog.showModal();
     root.classList.add('kh-axel-open');
     dialog.querySelector('.kh-axel-scroll').scrollTop=0;
     close.focus({preventScroll:true});
   };
-  trigger.addEventListener('click',open);
-  trigger.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+  trigger.addEventListener('click',e=>open(e.detail>0||e.pointerType==='touch'||e.pointerType==='pen'||e.pointerType==='mouse'));
+  trigger.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(false);}});
+  dialog.addEventListener('pointerdown',()=>setPointerFocus(true),{capture:true});
+  dialog.addEventListener('keydown',e=>{if(e.key==='Tab')setPointerFocus(false);},{capture:true});
   close.addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{
     if(e.target!==dialog)return;
     const r=dialog.getBoundingClientRect();
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
   });
-  dialog.addEventListener('close',()=>{root.classList.remove('kh-axel-open');trigger.focus({preventScroll:true});});
+  dialog.addEventListener('close',()=>{root.classList.remove('kh-axel-open');setPointerFocus(false);trigger.focus({preventScroll:true});});
 })();
 </script>
 </body> </html> 
